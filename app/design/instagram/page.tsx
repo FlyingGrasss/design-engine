@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import {
   DESIGN_LIST,
   INSTAGRAM_SIZE,
-  SLIDES_PER_COMMITTEE,
   STAY_TUNED,
   STAY_TUNED_SLIDES,
   STAY_TUNED_VARIANTS,
@@ -14,9 +13,24 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-function SlideCard({ slug, name, slide, variant }: { slug: string; name: string; slide: number; variant?: number }) {
-  const query = variant ? `?v=${variant}` : "";
-  const src = `/api/design/instagram/${slug}/${slide}${query}`;
+function SlideCard({
+  slug,
+  name,
+  slide,
+  variant,
+  tone,
+}: {
+  slug: string;
+  name: string;
+  slide: number;
+  variant?: number;
+  tone?: "blue" | "natural";
+}) {
+  const params = new URLSearchParams();
+  if (variant) params.set("v", String(variant));
+  if (tone) params.set("tone", tone);
+  const query = params.toString();
+  const src = `/api/design/instagram/${slug}/${slide}${query ? `?${query}` : ""}`;
 
   return (
     <figure className="card">
@@ -30,7 +44,7 @@ function SlideCard({ slug, name, slide, variant }: { slug: string; name: string;
         />
       </a>
       <figcaption className="card-meta">
-        <span>{name} · 0{slide}</span>
+        <span>{tone ? `${tone} · ` : ""}{name} · 0{slide}</span>
         <a href={src} target="_blank" rel="noreferrer">Open PNG</a>
       </figcaption>
     </figure>
@@ -48,20 +62,22 @@ export default function StudioPage() {
         the current designs as PNG files.
       </p>
 
-      <section className="section" aria-labelledby="committees-title">
-        <div className="section-head">
-          <div>
-            <p className="section-kicker">Committee series</p>
-            <h2 id="committees-title">Single-image posts</h2>
+      {(["blue", "natural"] as const).map((tone) => (
+        <section className="section" key={tone} aria-labelledby={`${tone}-title`}>
+          <div className="section-head">
+            <div>
+              <p className="section-kicker">Committee series · {tone}</p>
+              <h2 id={`${tone}-title`}>{tone === "blue" ? "Blue tone" : "Natural tone"}</h2>
+            </div>
+            <p className="section-kicker">1 image per committee</p>
           </div>
-          <p className="section-kicker">{SLIDES_PER_COMMITTEE} slide per committee</p>
-        </div>
-        <div className="grid">
-          {DESIGN_LIST.map((design) => (
-            <SlideCard key={design.slug} slug={design.slug} name={design.name} slide={1} />
-          ))}
-        </div>
-      </section>
+          <div className="grid">
+            {DESIGN_LIST.map((design) => (
+              <SlideCard key={design.slug} slug={design.slug} name={design.name} slide={1} tone={tone} />
+            ))}
+          </div>
+        </section>
+      ))}
 
       <section className="section" aria-labelledby="teasers-title">
         <div className="section-head">

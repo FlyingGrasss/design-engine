@@ -23,11 +23,13 @@ async function save(url, file) {
 
 await mkdir(outDir, { recursive: true });
 
-for (const slug of committeeSlugs) {
-  await save(
-    `${base}/api/design/instagram/${slug}/1`,
-    join(outDir, `${slug}.png`),
-  );
+for (const tone of ["blue", "natural"]) {
+  for (const slug of committeeSlugs) {
+    await save(
+      `${base}/api/design/instagram/${slug}/1?tone=${tone}`,
+      join(outDir, `${tone}-${slug}.png`),
+    );
+  }
 }
 
 for (let slide = 1; slide <= 3; slide += 1) {
