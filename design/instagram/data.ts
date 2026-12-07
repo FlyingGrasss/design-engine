@@ -32,6 +32,7 @@ export type CommitteeDesign = {
   name: string;
   kicker: string;
   image: string;
+  commonsImage?: string;
   coverTitleSize: number;
   coverSubtitle: string;
   titleLines: string[];
@@ -53,6 +54,7 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
     name: "Disarmament & International Security",
     kicker: "General Assembly · First Committee",
     image: "/design/instagram/disec.jpg",
+    commonsImage: "/design/instagram/disec-commons.jpg",
     coverTitleSize: 184,
     coverSubtitle: "DISARMAMENT & INTERNATIONAL SECURITY",
     titleLines: ["DISEC"],
@@ -78,6 +80,7 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
     name: "Ocean Affairs",
     kicker: "General Assembly · Ocean Committee",
     image: "/design/instagram/un-ocean.jpg",
+    commonsImage: "/design/instagram/un-ocean-commons.jpg",
     coverTitleSize: 166,
     coverSubtitle: "OCEAN AFFAIRS",
     titleLines: ["UN OCEAN"],
@@ -103,6 +106,7 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
     name: "Age of Discovery",
     kicker: "Historical Crisis Committee",
     image: "/design/instagram/age-of-discovery.jpg",
+    commonsImage: "/design/instagram/age-of-discovery-commons.jpg",
     coverTitleSize: 132,
     coverSubtitle: "A HISTORICAL CRISIS · 1492",
     titleLines: ["AGE OF", "DISCOVERY"],
@@ -128,6 +132,7 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
     name: "UN Women",
     kicker: "Gender Equality",
     image: "/design/instagram/un-women.jpg",
+    commonsImage: "/design/instagram/un-women-commons.jpg",
     coverTitleSize: 166,
     coverSubtitle: "GENDER EQUALITY & WOMEN'S RIGHTS",
     titleLines: ["UN WOMEN"],
@@ -152,7 +157,8 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
     abbr: "UNESCO",
     name: "UNESCO",
     kicker: "Education, Science & Culture",
-    image: "/design/instagram/unesco.jpg",
+    image: "/design/instagram/unesco-nonwiki.jpg",
+    commonsImage: "/design/instagram/unesco.jpg",
     coverTitleSize: 184,
     coverSubtitle: "EDUCATION, SCIENCE & CULTURE",
     titleLines: ["UNESCO"],
@@ -177,7 +183,8 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
     abbr: "SAN REMO",
     name: "San Remo Conference",
     kicker: "Historical Committee · 1920",
-    image: "/design/instagram/san-remo-conference.jpg",
+    image: "/design/instagram/san-remo-nonwiki.jpg",
+    commonsImage: "/design/instagram/san-remo-conference.jpg",
     imagePosition: "center 70%",
     coverTitleSize: 150,
     coverSubtitle: "A HISTORICAL COMMITTEE · 1920",

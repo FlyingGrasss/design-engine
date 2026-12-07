@@ -67,7 +67,9 @@ export default function StudioPage() {
           <div className="section-head">
             <div>
               <p className="section-kicker">Committee series · {tone}</p>
-              <h2 id={`${tone}-title`}>{tone === "blue" ? "Blue tone" : "Natural tone"}</h2>
+              <h2 id={`${tone}-title`}>
+                {tone === "blue" ? "Blue · original images" : "Natural · Wikimedia images"}
+              </h2>
             </div>
             <p className="section-kicker">1 image per committee</p>
           </div>
