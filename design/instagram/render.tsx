@@ -1,0 +1,282 @@
+import type { ReactNode } from "react";
+
+import { BRAND, type CommitteeDesign } from "./data";
+
+const SANS = "DM Sans";
+const LOGO_RATIO = 880 / 385;
+
+type SlideProps = {
+  design: CommitteeDesign;
+  assetBaseUrl: string;
+};
+
+function Logo({ assetBaseUrl, height }: { assetBaseUrl: string; height: number }) {
+  return (
+    <img
+      src={`${assetBaseUrl}${BRAND.logo}`}
+      alt=""
+      width={Math.round(height * LOGO_RATIO)}
+      height={height}
+      style={{ height, width: Math.round(height * LOGO_RATIO) }}
+    />
+  );
+}
+
+function ImageLayer({
+  design,
+  assetBaseUrl,
+  overlay,
+  position,
+}: SlideProps & { overlay: number; position: string }) {
+  return (
+    <>
+      <img
+        src={`${assetBaseUrl}${design.image}`}
+        alt=""
+        width={1080}
+        height={1350}
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: 1080,
+          height: 1350,
+          objectFit: "cover",
+          objectPosition: position,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: 1080,
+          height: 1350,
+          display: "flex",
+          backgroundColor: "#041426",
+          opacity: overlay,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: 1080,
+          height: 1350,
+          display: "flex",
+          backgroundImage:
+            "linear-gradient(180deg, rgba(3,10,20,0.62) 0%, rgba(3,10,20,0.08) 38%, rgba(3,10,20,0.84) 100%)",
+        }}
+      />
+    </>
+  );
+}
+
+function Frame({
+  children,
+  design,
+  assetBaseUrl,
+  label,
+  overlay,
+  position = "center",
+}: SlideProps & { children: ReactNode; label: string; overlay: number; position?: string }) {
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        position: "relative",
+        overflow: "hidden",
+        backgroundColor: "#03080f",
+        color: "#f4f8fb",
+        fontFamily: SANS,
+        textShadow: "0 2px 14px rgba(0,0,0,0.45)",
+      }}
+    >
+      <ImageLayer design={design} assetBaseUrl={assetBaseUrl} overlay={overlay} position={position} />
+
+      <div
+        style={{
+          position: "absolute",
+          top: 30,
+          right: 30,
+          bottom: 30,
+          left: 30,
+          display: "flex",
+          border: "1px solid rgba(255,255,255,0.28)",
+        }}
+      />
+
+      <div
+        style={{
+          position: "relative",
+          display: "flex",
+          flexDirection: "column",
+          flex: 1,
+          padding: "50px 64px 42px",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, maxWidth: 720 }}>
+            <div style={{ display: "flex", width: 12, height: 12, flexShrink: 0, backgroundColor: design.accent }} />
+            <span style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.25, letterSpacing: 2.2, textTransform: "uppercase" }}>
+              {label}
+            </span>
+          </div>
+          <Logo assetBaseUrl={assetBaseUrl} height={56} />
+        </div>
+
+        {children}
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            paddingTop: 20,
+            borderTop: "1px solid rgba(255,255,255,0.22)",
+          }}
+        >
+          <span style={{ fontSize: 26, fontWeight: 500, letterSpacing: 0.6, color: "rgba(244,248,251,0.82)" }}>
+            {BRAND.site} · {BRAND.handle}
+          </span>
+          <span style={{ fontSize: 26, fontWeight: 500, letterSpacing: 0.6, color: "rgba(244,248,251,0.82)" }}>
+            {BRAND.dates} · {BRAND.city}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Title({ design }: { design: CommitteeDesign }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        maxWidth: 940,
+        fontSize: design.coverTitleSize,
+        fontWeight: 700,
+        lineHeight: 0.86,
+        letterSpacing: -5,
+        textTransform: "uppercase",
+      }}
+    >
+      <span>{design.titleLines[0]}</span>
+      {design.titleConnector ? (
+        <span
+          style={{
+            margin: "10px 0",
+            fontSize: design.coverTitleSize * 0.38,
+            fontWeight: 700,
+            lineHeight: 1,
+            letterSpacing: 12,
+            color: design.accent,
+          }}
+        >
+          {design.titleConnector}
+        </span>
+      ) : null}
+      {design.titleLines.slice(1).map((line) => (
+        <span key={line}>{line}</span>
+      ))}
+    </div>
+  );
+}
+
+function CommitteePost({ design, assetBaseUrl }: SlideProps) {
+  return (
+    <Frame design={design} assetBaseUrl={assetBaseUrl} label={design.kicker} overlay={0.24} position={design.imagePosition ?? "center"}>
+      <div style={{ display: "flex", flex: 1, flexDirection: "column", paddingTop: 28 }}>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <Title design={design} />
+          <span
+            style={{
+              marginTop: 22,
+              maxWidth: 820,
+              fontSize: 34,
+              fontWeight: 500,
+              lineHeight: 1.35,
+              letterSpacing: 1.8,
+              color: "rgba(244,248,251,0.82)",
+              textTransform: "uppercase",
+            }}
+          >
+            {design.coverSubtitle}
+          </span>
+        </div>
+
+        <div style={{ display: "flex", flex: 1, minHeight: 28 }} />
+
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <span
+            style={{
+              fontSize: 26,
+              fontWeight: 700,
+              letterSpacing: 2.6,
+              color: design.accent,
+              textTransform: "uppercase",
+            }}
+          >
+            AGENDA
+          </span>
+          {design.agenda.map((item, index) => (
+            <div
+              key={item}
+              style={{
+                display: "flex",
+                gap: 20,
+                borderTop: "1px solid rgba(255,255,255,0.26)",
+                padding: "18px 0",
+              }}
+            >
+              <span
+                style={{
+                  width: 46,
+                  flexShrink: 0,
+                  fontSize: 26,
+                  fontWeight: 700,
+                  letterSpacing: 1,
+                  color: design.accent,
+                  paddingTop: 6,
+                }}
+              >
+                0{index + 1}
+              </span>
+              <span style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.16, letterSpacing: -0.3 }}>
+                {item}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, marginTop: 22 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ display: "flex", width: 48, height: 1, flexShrink: 0, backgroundColor: design.accent }} />
+            <span
+              style={{
+                fontSize: 24,
+                fontWeight: 700,
+                letterSpacing: 2.2,
+                color: "rgba(244,248,251,0.82)",
+                textTransform: "uppercase",
+              }}
+            >
+              {design.motto}
+            </span>
+          </div>
+          <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: 2.2, color: design.accent }}>
+            {design.abbr}
+          </span>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+export function CommitteeSlide({ design, assetBaseUrl }: SlideProps & { slide: number }) {
+  return <CommitteePost design={design} assetBaseUrl={assetBaseUrl} />;
+}
