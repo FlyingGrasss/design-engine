@@ -23,7 +23,7 @@ async function save(url, file) {
 
 await mkdir(outDir, { recursive: true });
 
-for (const tone of ["blue", "commons-blue", "natural"]) {
+for (const tone of ["blue", "commons-blue", "mid", "natural"]) {
   for (const slug of committeeSlugs) {
     await save(
       `${base}/api/design/instagram/${slug}/1?tone=${tone}`,

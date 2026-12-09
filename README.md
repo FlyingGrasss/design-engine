@@ -32,15 +32,16 @@ PNGs are written to `out/`.
 
 Each committee is a single post: cover title, subtitle, agenda, and footer in one 1080×1350 image. The renderer intentionally keeps small labels at 24–26 px so they remain legible when the post is viewed on a phone.
 
-Three image/tone variants are available via the `tone` query parameter:
+Four image/tone variants are available via the `tone` query parameter:
 
 ```text
 /api/design/instagram/disec/1?tone=blue           # original image, blue
 /api/design/instagram/disec/1?tone=commons-blue   # Wikimedia image, blue
+/api/design/instagram/disec/1?tone=mid            # Wikimedia image, 50/50 blend
 /api/design/instagram/disec/1?tone=natural        # Wikimedia image, natural
 ```
 
-`pnpm export` writes all three sets as `out/blue-*.png`, `out/commons-blue-*.png`, and `out/natural-*.png`.
+`pnpm export` writes all four sets as `out/blue-*.png`, `out/commons-blue-*.png`, `out/mid-*.png`, and `out/natural-*.png`.
 
 ## Adding a committee
 

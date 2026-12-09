@@ -24,7 +24,7 @@ function SlideCard({
   name: string;
   slide: number;
   variant?: number;
-  tone?: "blue" | "natural" | "commons-blue";
+  tone?: "blue" | "natural" | "commons-blue" | "mid";
 }) {
   const params = new URLSearchParams();
   if (variant) params.set("v", String(variant));
@@ -62,7 +62,7 @@ export default function StudioPage() {
         the current designs as PNG files.
       </p>
 
-      {([["blue", "Blue · original images"], ["commons-blue", "Blue · Wikimedia images"], ["natural", "Natural · Wikimedia images"]] as const).map(([tone, label]) => (
+      {([["blue", "Blue · original images"], ["commons-blue", "Blue · Wikimedia images"], ["mid", "Mid · Wikimedia images"], ["natural", "Natural · Wikimedia images"]] as const).map(([tone, label]) => (
         <section className="section" key={tone} aria-labelledby={`${tone}-title`}>
           <div className="section-head">
             <div>
